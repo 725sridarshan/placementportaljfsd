@@ -1,0 +1,362 @@
+/* Colors and Font */
+:root {
+    --primary: #001f3f; /* Navy blue */
+    --primary-light: #003366; /* Lighter navy blue */
+    --primary-dark: #001a33; /* Darker navy blue */
+    --text-light: #ffffff; /* White */
+    --input-bg: #f0f0f0; /* Light gray for inputs */
+}
+
+/* Font style */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-image: url('resources/images/bgmain.jpeg'); /* Replace with the actual path to your image */
+    background-size: cover; /* Ensure the image covers the entire background */
+    background-repeat: no-repeat; /* Prevent repeating the image */
+    background-attachment: fixed; /* Keeps the image fixed during scrolling */
+}
+    
+
+/* Navbar styling */
+.navbar {
+    width: 200px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: var(--primary);
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Navbar Title - New Addition */
+.navbar-title {
+    color: var(--text-light);
+    font-size: 24px;
+    font-weight: bold;
+    padding: 0 20px 20px 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-btn {
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 12px 20px;
+    margin-bottom: 5px;
+    background-color: var(--primary-light);
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    font-weight: bold;
+    text-align: left;
+    border: 2px solid transparent;
+    width: 160px;
+}
+
+.nav-btn:hover {
+    background-color: white;
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.nav-btn.active {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* Main content adjustment */
+.main-content {
+    margin-left: 220px;
+    padding: 20px;
+}
+
+/* Header alignment and color */
+h3 {
+    text-align: center;
+    color: var(--primary);
+    padding: 20px 0;
+}
+
+/* Form container styling */
+/* Translucent Form with Blurry Background */
+.form-container {
+    background: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+    backdrop-filter: blur(10px); /* Blurs the background behind the form */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Soft shadow for better visibility */
+    padding: 20px;
+    width: 400px; /* Form width */
+    margin: 100px auto; /* Center the form on the page */
+}
+
+
+form table {
+    width: 100%;
+}
+
+form label {
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* Highly Translucent Input Fields */
+form input[type="text"],
+form input[type="password"],
+form input[type="email"] {
+    background: rgba(255, 255, 255, 0.5); /* More translucent white */
+    backdrop-filter: blur(10px); /* Match the blur level of the form */
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Light border for contrast */
+    border-radius: 5px;
+    border-color: black;
+    padding: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="password"]:focus,
+form input[type="email"]:focus {
+    border-color: black; /* Highlight input on focus */
+    outline: none; /* Remove default outline */
+    background: rgba(255, 255, 255, 0.7); /* Slightly less translucent when focused */
+}
+
+
+.button-container {
+    text-align: center;
+    padding-top: 15px;
+}
+
+.button-container input[type="submit"],
+.button-container input[type="reset"] {
+    padding: 8px 20px;
+    background-color: var(--primary-light);
+    color: var(--text-light);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.button-container input[type="submit"]:hover,
+.button-container input[type="reset"]:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .navbar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .nav-btn {
+        width: 100%;
+        text-align: center;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    /* Responsive navbar title */
+    .navbar-title {
+        text-align: center;
+        padding: 15px 0;
+    }
+}
+
+/* Image sizing control */
+.container img {
+        position: fixed; /* Keeps the image fixed to the bottom-right corner */
+        bottom: 50px; /* Distance from the bottom */
+        right: 80px; /* Distance from the right */
+        width: 750px; /* Adjust the width to make it larger */
+        height: 500px; /* Maintain aspect ratio */
+        z-index: 1000; /* Ensure it stays above other content */
+    }
+    
+    
+    /* Team Cards Styling */
+.team-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+}
+
+.team-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.member-img {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.member-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover .member-img img {
+    transform: scale(1.1);
+}
+
+.member-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.member-info h3 {
+    color: var(--primary);
+    margin: 0 0 10px 0;
+}
+
+.role {
+    color: var(--primary-light);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Contact Page Styling */
+.contact-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    animation: slideUp 0.5s ease-out;
+}
+
+.contact-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    padding: 30px;
+}
+
+.contact-details {
+    background: var(--primary);
+    color: white;
+    flex: 0.5;
+    min-width: 250px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--primary);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.submit-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: var(--primary-dark);
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.detail-item i {
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .contact-card {
+        flex-direction: column;
+    }
+    
+    .contact-info,
+    .contact-details {
+        width: 100%;
+    }
+    
+    .team-card {
+        width: 100%;
+        max-width: 300px;
+    }
+}
